@@ -14,9 +14,9 @@ An inventory and order management API. I built it to learn SQL properly, so most
 - Reports: low stock, stock value per warehouse, monthly sales
 - JWT login with refresh tokens, and three roles (Admin, Manager, Staff)
 
-## The parts I'm happiest with
 
-**No overselling.** The stock function locks the row (`SELECT ... FOR UPDATE`), so if two people buy the last item at once, the second waits and then sees the real quantity. A test sends 25 buyers at 10 items: exactly 10 succeed and stock ends at 0.
+
+The stock function locks the row (`SELECT ... FOR UPDATE`), so if two people buy the last item at once, the second waits and then sees the real quantity. A test sends 25 buyers at 10 items: exactly 10 succeed and stock ends at 0.
 
 **All or nothing orders.** Shipping an order with several lines ships everything or nothing. If one line is short, the whole thing rolls back.
 
